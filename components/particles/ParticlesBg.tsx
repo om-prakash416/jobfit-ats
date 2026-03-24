@@ -59,7 +59,8 @@ function ParticlesCanvas() {
     const CYAN = '0, 242, 254';
 
     function draw() {
-      ctx!.clearRect(0, 0, canvas.width, canvas.height);
+      if (!ctx || !canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       // Draw lines
       for (let i = 0; i < particles.length; i++) {
@@ -69,12 +70,12 @@ function ParticlesCanvas() {
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < CONNECT_DIST) {
             const alpha = (1 - dist / CONNECT_DIST) * 0.25;
-            ctx!.strokeStyle = `rgba(${CYAN}, ${alpha})`;
-            ctx!.lineWidth = 0.8;
-            ctx!.beginPath();
-            ctx!.moveTo(particles[i].x, particles[i].y);
-            ctx!.lineTo(particles[j].x, particles[j].y);
-            ctx!.stroke();
+            ctx.strokeStyle = `rgba(${CYAN}, ${alpha})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
           }
         }
       }
@@ -86,16 +87,18 @@ function ParticlesCanvas() {
         if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
         if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
 
-        ctx!.beginPath();
-        ctx!.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx!.fillStyle = `rgba(${CYAN}, ${p.alpha})`;
-        ctx!.fill();
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${CYAN}, ${p.alpha})`;
+        ctx.fill();
       });
 
       requestAnimationFrame(draw);
     }
     draw();
-    return () => window.removeEventListener('resize', resize);
+    return () => {
+      window.removeEventListener('resize', resize);
+    };
   }, []);
 
   return (

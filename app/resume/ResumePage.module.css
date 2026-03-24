@@ -1,0 +1,262 @@
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text);
+  overflow: hidden;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--bg-card-2);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+
+.topBarTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.iconBox {
+  width: 32px;
+  height: 32px;
+  background-color: var(--accent-cyan);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.actionButtons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mainLayout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Sidebar Common ── */
+.sidebar {
+  width: 300px;
+  overflow-y: auto;
+  padding: 1.5rem;
+  background-color: var(--bg-card);
+  scrollbar-width: thin;
+}
+
+.sidebarTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-cyan);
+  margin-bottom: 1.5rem;
+}
+
+.sectionLabel {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.controlGroup {
+  margin-bottom: 1.5rem;
+}
+
+.controlLabelRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.controlBadge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--border);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--accent-cyan);
+}
+
+.selectInput {
+  width: 100%;
+  padding: 0.6rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.rangeInput {
+  width: 100%;
+  accent-color: var(--accent-cyan);
+  cursor: pointer;
+}
+
+.colorGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.colorBubble {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.2s;
+}
+
+.colorBubble:hover { transform: scale(1.2); }
+.colorBubbleActive { border-color: #fff; transform: scale(1.1); }
+
+.toggleGrid {
+  display: flex;
+  background: var(--bg-primary);
+  padding: 3px;
+  border-radius: 8px;
+  gap: 3px;
+}
+
+.toggleBtn {
+  flex: 1;
+  padding: 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.toggleBtnActive {
+  background: var(--bg-card-2);
+  color: var(--accent-cyan);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* ── Preview Area ── */
+.previewArea {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+  background-color: var(--bg-primary);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+}
+
+.canvasWrapper {
+  transform: scale(0.9);
+  transform-origin: top center;
+  transition: transform 0.3s ease;
+}
+
+.resumeCanvas {
+  width: 210mm;
+  min-height: 297mm;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.loadingOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  backdrop-filter: blur(4px);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent-cyan);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Templates Sidebar ── */
+.templateGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.templateCard {
+  padding: 0.75rem;
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.templateCardActive {
+  border-color: var(--accent-cyan);
+  background: rgba(99, 102, 241, 0.1);
+  box-shadow: var(--glow-cyan);
+}
+
+.templateIcon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  border-radius: 8px;
+  font-size: 1.25rem;
+}
+
+.templateInfo h3 { font-size: 0.8rem; margin-bottom: 2px; }
+.templateInfo p { font-size: 0.65rem; color: var(--text-muted); }
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .sidebar { width: 240px; }
+  .canvasWrapper { transform: scale(0.7); }
+}
+
+@media (max-width: 850px) {
+  .mainLayout { flex-direction: column; overflow-y: auto; }
+  .sidebar { width: 100%; height: auto; border: none; }
+  .canvasWrapper { transform: scale(1); width: 100%; }
+  .resumeCanvas { width: 100%; min-height: auto; }
+}

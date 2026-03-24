@@ -6,14 +6,17 @@ import ParticlesBg from '@/components/particles/ParticlesBg';
 import UploadZone from '@/components/upload/UploadZone';
 import { setJdText, setLinkedinUrl, setGithubUrl } from '@/store/slices/uploadSlice';
 import { runAnalysis } from '@/store/slices/analysisSlice';
+import { useToast } from '@/components/ui/Toast';
 
 export default function HomePage() {
   const router = useRouter();
   const dispatch = useDispatch();
   const { resumeFileName, resumeFileBase64, jdText, linkedinUrl, githubUrl } = useSelector((s) => s.upload);
   const [loading, setLoading] = useState(false);
+  const toast = useToast();
 
-  const canAnalyze = !!resumeFileName && jdText.trim().length > 20;
+  // JD is now optional! Only resume is required.
+  const canAnalyze = !!resumeFileName;
 
   const handleAnalyze = async () => {
     if (!canAnalyze || !resumeFileBase64 || !resumeFileName) return;
@@ -45,31 +48,33 @@ export default function HomePage() {
       const ext = resumeFileName.split('.').pop()?.toLowerCase() || 'pdf';
       const mimeMap: Record<string, string> = {
         'pdf': 'application/pdf',
-        'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'txt': 'text/plain',
       };
       const mime = mimeMap[ext] || 'application/pdf';
       
       const blob = new Blob(byteArrays, { type: mime });
       const file = new File([blob], resumeFileName, { type: mime });
 
-      // 2. Prepare FormData
+      // 2. Prepare FormData - matches new backend field names
       const formData = new FormData();
       formData.append('resume_file', file);
-      formData.append('jd_text', jdText);
-      formData.append('linkedin_url', linkedinUrl);
-      formData.append('github_url', githubUrl);
+      formData.append('jd_text', jdText);           // optional - backend handles empty
+      formData.append('linkedin_info', linkedinUrl); // renamed from linkedin_url
+      formData.append('github_info', githubUrl);     // renamed from github_url
 
       // 3. Dispatch and wait for result
       const action = await dispatch(runAnalysis(formData));
       
       if (runAnalysis.fulfilled.match(action)) {
+        toast.success('Analysis complete!', 'Redirecting to your results…');
         router.push('/dashboard');
       } else {
-        alert('Analysis failed: ' + action.payload);
+        toast.error('Analysis failed', String(action.payload));
       }
     } catch (err) {
       console.error(err);
-      alert('An error occurred during analysis.');
+      toast.error('Unexpected error', String(err));
     } finally {
       setLoading(false);
     }
@@ -193,7 +198,7 @@ export default function HomePage() {
             </button>
             {!canAnalyze && (
               <p style={{ textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.8rem', marginTop: '0.75rem' }}>
-                Upload resume + paste JD to unlock analysis
+                Upload your resume to unlock analysis (JD is optional)
               </p>
             )}
           </div>

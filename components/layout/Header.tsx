@@ -7,6 +7,7 @@ import styles from './Header.module.css';
 const navLinks = [
   { href: '/', label: 'Analyze' },
   { href: '/dashboard', label: 'Dashboard' },
+  { href: '/resume', label: 'Resume' },
   { href: '/jobs', label: 'Jobs' },
 ];
 
